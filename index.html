@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulaire d'inscription</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Créer un compte</h1>
+  <p class="subtitle">Tous les champs marqués <span style="color:#f87171">*</span> sont obligatoires.</p>
+
+  <form id="form-inscription" novalidate autocomplete="on">
+
+    <!-- ══ 1. INFORMATIONS PERSONNELLES ══ -->
+    <fieldset>
+      <legend>Informations personnelles</legend>
+
+      <div class="row">
+        <div class="field">
+          <label for="prenom">Prénom <span class="required">*</span></label>
+          <input
+            type="text"
+            id="prenom"
+            name="prenom"
+            placeholder="Youssef"
+            autocomplete="given-name"
+            required
+            minlength="2"
+          />
+          <span class="error-msg">Veuillez entrer votre prénom (min. 2 caractères).</span>
+        </div>
+
+        <div class="field">
+          <label for="nom">Nom <span class="required">*</span></label>
+          <input
+            type="text"
+            id="nom"
+            name="nom"
+            placeholder="Naji"
+            autocomplete="family-name"
+            required
+            minlength="2"
+          />
+          <span class="error-msg">Veuillez entrer votre nom (min. 2 caractères).</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Adresse e-mail <span class="required">*</span></label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="exemple@email.com"
+          autocomplete="email"
+          required
+        />
+        <span class="error-msg">Veuillez entrer une adresse e-mail valide.</span>
+      </div>
+
+      <div class="field">
+        <label for="telephone">Téléphone <span class="required">*</span></label>
+        <input
+          type="tel"
+          id="telephone"
+          name="telephone"
+          placeholder="06 84 70 61 56"
+          autocomplete="tel"
+          pattern="^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$"
+          required
+        />
+        <span class="hint">Format : 06 XX XX XX XX ou +33 6 XX XX XX XX</span>
+        <span class="error-msg">Format invalide. Ex : 06 12 34 56 78 ou +33 6 12 34 56 78</span>
+      </div>
+
+      <div class="field">
+        <label for="ddn">Date de naissance <span class="required">*</span></label>
+        <input
+          type="date"
+          id="ddn"
+          name="ddn"
+          autocomplete="bday"
+          required
+        />
+        <span class="error-msg" id="ddn-error">Vous devez avoir au moins 18 ans.</span>
+      </div>
+    </fieldset>
+
+    <!-- ══ 2. SÉCURITÉ ══ -->
+    <fieldset>
+      <legend>Sécurité</legend>
+
+      <div class="field">
+        <label for="password">Mot de passe <span class="required">*</span></label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="••••••••"
+          autocomplete="new-password"
+          pattern="^(?=.*[A-Z])(?=.*\d).{8,}$"
+          required
+        />
+        <span class="hint">Min. 8 caractères, 1 majuscule, 1 chiffre.</span>
+        <span class="error-msg">Le mot de passe doit contenir au moins 8 caractères, une majuscule et un chiffre.</span>
+      </div>
+
+      <div class="field">
+        <label for="confirm-password">Confirmer le mot de passe <span class="required">*</span></label>
+        <input
+          type="password"
+          id="confirm-password"
+          name="confirm-password"
+          placeholder="••••••••"
+          autocomplete="new-password"
+          required
+        />
+        <span class="error-msg" id="confirm-error">Les mots de passe ne correspondent pas.</span>
+      </div>
+    </fieldset>
+
+    <!-- ══ 3. LOCALISATION ══ -->
+    <fieldset>
+      <legend>Localisation</legend>
+
+      <div class="field">
+        <label for="pays">Pays <span class="required">*</span></label>
+        <input
+          type="text"
+          id="pays"
+          name="pays"
+          placeholder="Sélectionnez ou tapez un pays"
+          list="liste-pays"
+          autocomplete="country-name"
+          required
+        />
+        <datalist id="liste-pays">
+          <option value="Maroc"></option>
+          <option value="France"></option>
+          <option value="Algérie"></option>
+          <option value="Tunisie"></option>
+          <option value="Belgique"></option>
+          <option value="Suisse"></option>
+          <option value="Canada"></option>
+          <option value="Espagne"></option>
+          <option value="Allemagne"></option>
+          <option value="Portugal"></option>
+        </datalist>
+        <span class="error-msg">Veuillez sélectionner ou saisir un pays.</span>
+      </div>
+
+      <!-- Select classique pour comparaison pédagogique -->
+      <div class="field">
+        <label for="ville">Ville <span class="required">*</span></label>
+        <select id="ville" name="ville" autocomplete="address-level2" required>
+          <option value="" disabled selected>-- Choisir une ville --</option>
+          <optgroup label="Maroc">
+            <option value="casablanca">Casablanca</option>
+            <option value="rabat">Rabat</option>
+            <option value="el-jadida">El Jadida</option>
+            <option value="mohammedia">Mohammedia</option>
+            <option value="marrakech">Marrakech</option>
+          </optgroup>
+          <optgroup label="France">
+            <option value="paris">Paris</option>
+            <option value="lyon">Lyon</option>
+            <option value="marseille">Marseille</option>
+          </optgroup>
+        </select>
+        <span class="error-msg">Veuillez choisir une ville.</span>
+      </div>
+    </fieldset>
+
+    <!-- ══ 4. PROFIL ══ -->
+    <fieldset>
+      <legend>Profil</legend>
+
+      <!-- Genre -->
+      <div class="field">
+        <label>Genre <span class="required">*</span></label>
+        <div class="radio-group" role="radiogroup" aria-label="Sélectionner votre genre">
+          <label>
+            <input type="radio" name="genre" value="homme" required />
+            <span>Homme</span>
+          </label>
+          <label>
+            <input type="radio" name="genre" value="femme" />
+            <span>Femme</span>
+          </label>
+          <label>
+            <input type="radio" name="genre" value="autre" />
+            <span>Autre</span>
+          </label>
+          <label>
+            <input type="radio" name="genre" value="non-precise" />
+            <span>Ne pas préciser</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Centres d'intérêt -->
+      <div class="field">
+        <label>Centres d'intérêt</label>
+        <div class="checkbox-group" role="group" aria-label="Sélectionner vos centres d'intérêt">
+          <label>
+            <input type="checkbox" name="interets" value="ia" />
+            <span>Intelligence Artificielle</span>
+          </label>
+          <label>
+            <input type="checkbox" name="interets" value="dev-web" />
+            <span>Développement Web</span>
+          </label>
+          <label>
+            <input type="checkbox" name="interets" value="data" />
+            <span>Data Science</span>
+          </label>
+          <label>
+            <input type="checkbox" name="interets" value="cloud" />
+            <span>Cloud Computing</span>
+          </label>
+          <label>
+            <input type="checkbox" name="interets" value="securite" />
+            <span>Cybersécurité</span>
+          </label>
+          <label>
+            <input type="checkbox" name="interets" value="mobile" />
+            <span>Mobile</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Biographie -->
+      <div class="field">
+        <label for="bio">Biographie</label>
+        <textarea
+          id="bio"
+          name="bio"
+          placeholder="Parlez-nous de vous en quelques mots..."
+          maxlength="300"
+          rows="4"
+          autocomplete="off"
+        ></textarea>
+        <p class="char-count"><span id="bio-count">0</span> / 300 caractères</p>
+      </div>
+
+      <!-- Photo de profil -->
+      <div class="field">
+        <label for="photo">Photo de profil</label>
+        <div class="file-wrapper">
+          <input
+            type="file"
+            id="photo"
+            name="photo"
+            accept="image/png, image/jpeg, image/webp"
+            aria-describedby="photo-hint"
+          />
+        </div>
+        <span class="hint" id="photo-hint">Formats acceptés : JPG, PNG, WEBP. Taille max : 2 Mo.</span>
+      </div>
+    </fieldset>
+
+    <!-- ══ 5. CONDITIONS ══ -->
+    <fieldset>
+      <legend>Conditions</legend>
+
+      <div class="cgu-row">
+        <input type="checkbox" id="cgu" name="cgu" required />
+        <label for="cgu">
+          J'accepte les
+          <a href="#" target="_blank" rel="noopener noreferrer">Conditions Générales d'Utilisation</a>
+          et la
+          <a href="#" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a>.
+          <span class="required">*</span>
+        </label>
+      </div>
+
+      <div class="cgu-row" style="margin-top:.75rem">
+        <input type="checkbox" id="newsletter" name="newsletter" />
+        <label for="newsletter">Je souhaite recevoir les actualités par e-mail (optionnel).</label>
+      </div>
+    </fieldset>
+
+    <!-- ══ SUBMIT ══ -->
+    <button type="submit" class="btn-submit">Créer mon compte</button>
+
+    <div id="success-msg" role="alert" aria-live="polite">
+      ✓ Inscription réussie ! Bienvenue.
+    </div>
+
+  </form>
+</div>
+
+<script>
+  /* ── Âge minimum 18 ans ── */
+  const ddnInput = document.getElementById("ddn");
+  const ddnError = document.getElementById("ddn-error");
+
+  function setMaxDate() {
+    const today = new Date();
+    today.setFullYear(today.getFullYear() - 18);
+    ddnInput.max = today.toISOString().split("T")[0];
+  }
+  setMaxDate();
+
+  ddnInput.addEventListener("change", () => {
+    const val = new Date(ddnInput.value);
+    const limit = new Date();
+    limit.setFullYear(limit.getFullYear() - 18);
+    if (val > limit) {
+      ddnInput.setCustomValidity("Vous devez avoir au moins 18 ans.");
+      ddnError.style.display = "block";
+    } else {
+      ddnInput.setCustomValidity("");
+      ddnError.style.display = "none";
+    }
+  });
+
+  /* ── Confirmation mot de passe ── */
+  const pwd    = document.getElementById("password");
+  const pwdCfm = document.getElementById("confirm-password");
+  const cfmErr = document.getElementById("confirm-error");
+
+  function checkPasswords() {
+    if (pwdCfm.value && pwd.value !== pwdCfm.value) {
+      pwdCfm.setCustomValidity("Les mots de passe ne correspondent pas.");
+      cfmErr.style.display = "block";
+    } else {
+      pwdCfm.setCustomValidity("");
+      cfmErr.style.display = "none";
+    }
+  }
+  pwd.addEventListener("input", checkPasswords);
+  pwdCfm.addEventListener("input", checkPasswords);
+
+  /* ── Compteur biographie ── */
+  const bio      = document.getElementById("bio");
+  const bioCount = document.getElementById("bio-count");
+  bio.addEventListener("input", () => {
+    bioCount.textContent = bio.value.length;
+  });
+
+  /* ── Soumission ── */
+  const form       = document.getElementById("form-inscription");
+  const successMsg = document.getElementById("success-msg");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    successMsg.style.display = "block";
+    successMsg.scrollIntoView({ behavior: "smooth" });
+  });
+</script>
+
+</body>
+</html>
